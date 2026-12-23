@@ -199,9 +199,10 @@
         }
 
         if (res.status >= 500) {
+          const errDetail = data?.code ? ` (${data.code})` : '';
           showError({
             title: 'ไม่สามารถเชื่อมต่อระบบได้ชั่วคราว',
-            message: 'เซิร์ฟเวอร์ขัดข้องชั่วคราว กรุณากดลองใหม่อีกครั้ง',
+            message: `${data?.message || 'เซิร์ฟเวอร์ขัดข้องชั่วคราว กรุณากดลองใหม่อีกครั้ง'}${errDetail}`,
             allowRetry: true,
             isNetwork: true
           });

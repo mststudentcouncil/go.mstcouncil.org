@@ -49,9 +49,20 @@ export async function onRequest(context) {
   }
 
   const baseBackend = String(env.UPSTREAM_WORKER_BASE || env.UPSTREAM_BACKEND_BASE || "").replace(/\/+$/, "");
-  const targetUrlStr = env.UPSTREAM_PORTAL_URL || (baseBackend ? `${baseBackend}/api/portal` : "");
-  if (!targetUrlStr) {
-    return jsonRes({ status: "error", message: "Service not configured" }, 503);
+  const targetUrlStr = baseBackend
+    ? `${baseBackend}/api/portal`
+    : String(env.UPSTREAM_PORTAL_URL || "").trim();
+  const secretKey = String(env.UPSTREAM_SECRET_KEY || "").trim();
+
+  if (!targetUrlStr || !secretKey) {
+    return jsonRes(
+      {
+        status: "error",
+        code: !targetUrlStr ? "MISSING_UPSTREAM_URL" : "MISSING_SECRET_KEY",
+        message: "ระบบย่อลิงก์ยังไม่ได้ตั้งค่าการเชื่อมต่อฐานข้อมูล"
+      },
+      503
+    );
   }
 
   try {
@@ -61,22 +72,48 @@ export async function onRequest(context) {
       headers: {
         "Content-Type": "application/json",
         "Origin": hostOrigin,
-        "X-Internal-Secret": env.UPSTREAM_SECRET_KEY || "",
-        ...(clientIp ? { "x-client-real-ip": clientIp } : {})
+        "X-Internal-Secret": secretKey,
+        ...(clientIp ? { "X-Client-Real-IP": clientIp } : {})
       },
       body: JSON.stringify({ action: "resolveLink", id })
     });
 
-    const data = await upstreamRes.json().catch(() => null);
-    if (!upstreamRes.ok || !data || data.status !== "success" || !data.targetUrl) {
-      return jsonRes({ status: "error", message: "Link not found" }, 404);
+    if (upstreamRes.status === 403) {
+      return jsonRes(
+        {
+          status: "error",
+          code: "UPSTREAM_AUTH_403",
+          message: "คีย์ลับ UPSTREAM_SECRET_KEY ไม่ตรงกับฝั่ง Worker"
+        },
+        503
+      );
     }
 
-    return jsonRes({
-      status: "success",
-      targetUrl: String(data.targetUrl).trim()
-    }, 200);
+    const data = await upstreamRes.json().catch(() => null);
+
+    if (upstreamRes.ok && data?.status === "success" && data?.targetUrl) {
+      return jsonRes(
+        {
+          status: "success",
+          targetUrl: String(data.targetUrl).trim()
+        },
+        200
+      );
+    }
+
+    if (upstreamRes.ok && data?.status === "not_found") {
+      return jsonRes({ status: "error", code: "LINK_NOT_FOUND", message: "Link not found" }, 404);
+    }
+
+    return jsonRes(
+      {
+        status: "error",
+        code: `UPSTREAM_${upstreamRes.status}`,
+        message: data?.message || "เซิร์ฟเวอร์ปลายทางตอบสนองไม่สมบูรณ์"
+      },
+      502
+    );
   } catch {
-    return jsonRes({ status: "error", message: "ไม่สามารถเชื่อมต่อระบบฐานข้อมูลได้ชั่วคราว" }, 502);
+    return jsonRes({ status: "error", code: "NETWORK_ERROR", message: "ไม่สามารถเชื่อมต่อระบบฐานข้อมูลได้ชั่วคราว" }, 502);
   }
 }
