@@ -1,0 +1,262 @@
+/**
+ * @file evoting.css
+ * @description Pure White Minimalist Styles สำหรับระบบลงคะแนนอิเล็กทรอนิกส์ MSTSC e-Voting (/e-voting/*)
+ */
+
+/* ห้ามบังคับ !important บนอิลิเมนต์ที่มีคลาส Responsive เช่น hidden md:flex หรือ hidden sm:flex */
+.hidden:not([class*="sm:"]):not([class*="md:"]):not([class*="lg:"]):not([class*="xl:"]) {
+  display: none !important;
+}
+
+.loader-overlay.hidden {
+  display: none !important;
+}
+
+body.evoting-body {
+  font-family: 'Anuphan', -apple-system, BlinkMacSystemFont, sans-serif;
+  background: #FFFFFF !important;
+  background-color: #FFFFFF !important;
+  background-image: none !important;
+  color: #111827 !important;
+  min-height: 100vh;
+  margin: 0;
+  overflow-x: hidden;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-font-smoothing: antialiased;
+  padding-top: env(safe-area-inset-top);
+}
+
+body.evoting-admin-body {
+  background: #F5F5F7 !important;
+  background-color: #F5F5F7 !important;
+}
+
+/* Override การ์ดกระจกฝ้าเดิมให้เป็นพื้นขาวขอบคมมินิมอล */
+.glass,
+.glass-panel,
+.glass-card {
+  background: #FFFFFF !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border: 1px solid #E5E7EB !important;
+  box-shadow: 0 1px 2px rgba(17, 24, 39, 0.03) !important;
+}
+
+.glass-dark {
+  background: #18181B !important;
+  color: #FFFFFF !important;
+  border: 1px solid #27272A !important;
+  box-shadow: 0 10px 28px -12px rgba(17, 24, 39, 0.24) !important;
+}
+
+/* ช่องกรอกข้อมูลและ Dropdown มาตรฐานมินิมอล */
+.mstsc-dd-trigger,
+.glass-input {
+  background: #FFFFFF !important;
+  border: 1px solid #E4E4E7 !important;
+  border-radius: 14px;
+  padding: 0.7rem 0.95rem;
+  font-size: 0.875rem;
+  width: 100%;
+  color: #18181B !important;
+  font-weight: 500;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  box-shadow: none !important;
+}
+
+.glass-input:focus {
+  background: #FFFFFF !important;
+  border-color: #18181B !important;
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(24, 24, 27, 0.07) !important;
+}
+
+/* ปุ่มหลักแบบ Pill สีดำ-ม่วงสภาฯ */
+.btn-main {
+  background: #18181B !important;
+  color: #FFFFFF !important;
+  font-weight: 700;
+  padding: 0.82rem 1.35rem;
+  border-radius: 9999px !important;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.875rem;
+  box-shadow: none !important;
+  transition: background-color 0.15s ease, transform 0.12s ease;
+  cursor: pointer;
+}
+
+.btn-main:hover {
+  background: #4C1D95 !important;
+}
+
+.btn-main:active {
+  transform: scale(0.98);
+}
+
+.loader-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+/* การ์ดผู้สมัครในคูหาลงคะแนน */
+.candidate-card {
+  background: #FFFFFF !important;
+  border: 1.5px solid #E4E4E7 !important;
+  box-shadow: 0 1px 2px rgba(17, 24, 39, 0.03) !important;
+  transition: border-color 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
+}
+
+.candidate-card:hover {
+  border-color: #A1A1AA !important;
+  box-shadow: 0 10px 24px -16px rgba(17, 24, 39, 0.14) !important;
+}
+
+.candidate-card.selected {
+  border-color: #18181B !important;
+  background: #FAF8FF !important;
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px -12px rgba(76, 29, 149, 0.18) !important;
+}
+
+.candidate-card.selected .check-circle {
+  background-color: #18181B;
+  border-color: #18181B;
+  color: #FFFFFF;
+}
+
+.bar-animate {
+  transition: width 1.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.swal-glass {
+  background: #FFFFFF !important;
+  border-radius: 24px !important;
+  border: 1px solid #E4E4E7 !important;
+  font-family: 'Anuphan', sans-serif !important;
+  padding: 1.5rem !important;
+  box-shadow: 0 24px 60px -20px rgba(17, 24, 39, 0.22) !important;
+}
+
+.swal-glass .swal2-actions {
+  gap: 0.5rem;
+  width: 100%;
+}
+
+.swal-glass .swal2-confirm {
+  background-color: #18181B !important;
+  color: #FFFFFF !important;
+  border-radius: 9999px !important;
+  font-weight: 700 !important;
+  font-size: 0.8125rem !important;
+  padding: 0.7rem 1.4rem !important;
+  box-shadow: none !important;
+}
+
+.swal-glass .swal2-confirm:hover {
+  background-color: #4C1D95 !important;
+}
+
+.swal-glass .swal2-cancel {
+  background-color: #FFFFFF !important;
+  color: #52525B !important;
+  border: 1px solid #E4E4E7 !important;
+  border-radius: 9999px !important;
+  font-weight: 600 !important;
+  font-size: 0.8125rem !important;
+  padding: 0.7rem 1.4rem !important;
+  box-shadow: none !important;
+}
+
+.swal-glass .swal2-cancel:hover {
+  border-color: #18181B !important;
+  color: #18181B !important;
+}
+
+/* แถบนำทางมือถือในหน้าแอดมิน */
+.nav-item-active {
+  color: #18181B !important;
+  font-weight: 800 !important;
+}
+
+.nav-item-active .nav-icon-box {
+  background: #18181B !important;
+  color: #FFFFFF !important;
+  transform: translateY(-1px);
+}
+
+/* Utility Gradient สำรองสำหรับองค์ประกอบภายใน */
+.from-mstDark {
+  --tw-gradient-from: #18181B var(--tw-gradient-from-position) !important;
+  --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to) !important;
+}
+
+.via-mstPurple {
+  --tw-gradient-stops: var(--tw-gradient-from), #4C1D95 var(--tw-gradient-via-position), var(--tw-gradient-to) !important;
+}
+
+.to-mstPurple {
+  --tw-gradient-to: #4C1D95 var(--tw-gradient-to-position) !important;
+}
+
+.to-mstYellow {
+  --tw-gradient-to: #FBBF24 var(--tw-gradient-to-position) !important;
+}
+
+@media (max-width: 767px) {
+  body.evoting-admin-body main {
+    padding-bottom: calc(env(safe-area-inset-bottom) + 5.5rem) !important;
+  }
+}
+
+/* =========================================================================
+   MSTSC Fluid Motion & Tactile Feedback
+   ========================================================================= */
+@keyframes mstViewSlideIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+main > section:not(.hidden),
+main:not(.hidden),
+.step-content[style*="block"],
+.tab-content:not(.hidden) {
+  animation: mstViewSlideIn 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+button,
+a,
+[role="button"] {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button:not(:disabled):active,
+.mst-card-hover:active,
+.candidate-card:active {
+  transform: scale(0.975);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  main > section:not(.hidden),
+  main:not(.hidden),
+  .step-content[style*="block"],
+  .tab-content:not(.hidden) {
+    animation: none;
+  }
+}

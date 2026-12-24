@@ -1,0 +1,86 @@
+:root {
+  --mst-purple: #4C1D95;
+  --mst-purple-deep: #2E1065;
+  --mst-yellow: #FBBF24;
+  --mst-dark: #1E1B4B;
+}
+
+* {
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Anuphan', -apple-system, BlinkMacSystemFont, sans-serif;
+  background-color: #F5F5F7 !important;
+  color: #111827;
+  min-height: 100vh;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.glass-panel {
+  background: #FFFFFF;
+  border: 1px solid #E4E4E7;
+  border-radius: 24px;
+  box-shadow: none;
+}
+
+#panelPrivacy:not(.hidden),
+#panelTerms:not(.hidden) {
+  animation: legalFadeIn 0.25s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes legalFadeIn {
+  from { opacity: 0; transform: translate3d(0, 8px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
+button:not(:disabled):active {
+  transform: scale(0.975);
+}
+
+.legal-section {
+  scroll-margin-top: 96px;
+}
+
+.tab-btn-active {
+  background-color: #18181B;
+  color: #FFFFFF;
+  box-shadow: 0 4px 12px rgba(24, 24, 27, 0.14);
+}
+
+.tab-btn-inactive {
+  background-color: transparent;
+  color: #71717A;
+}
+
+.tab-btn-inactive:hover {
+  background-color: rgba(24, 24, 27, 0.05);
+  color: #18181B;
+}
+
+.toc-link.active {
+  background-color: #F5F3FF;
+  color: #4C1D95;
+  font-weight: 700;
+}
+
+@media print {
+  body {
+    background: #FFFFFF !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .glass-panel {
+    box-shadow: none !important;
+    border: 1px solid #E2E8F0 !important;
+    background: #FFFFFF !important;
+  }
+  .print-show-all {
+    display: block !important;
+  }
+  .print-break-before {
+    page-break-before: always;
+  }
+}

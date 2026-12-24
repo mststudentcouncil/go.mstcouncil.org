@@ -1,0 +1,238 @@
+/**
+ * @file line-oa-admin.css
+ * @description Styles สำหรับระบบจัดการแชท LINE OA และตั้งค่าบอทสภานักเรียน (/line_oa/connect/admin/index.html)
+ */
+
+:root {
+  --vvh: 100dvh;
+  --vvt: 0px;
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+}
+
+* {
+  -webkit-tap-highlight-color: transparent;
+  box-sizing: border-box;
+}
+
+html.line-oa-html,
+body.line-oa-body {
+  font-family: 'Anuphan', -apple-system, BlinkMacSystemFont, sans-serif;
+  background-color: #FFFFFF;
+  color: #1E293B;
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden !important;
+  position: fixed;
+  inset: 0;
+  overscroll-behavior: none;
+  -webkit-font-smoothing: antialiased;
+  -webkit-text-size-adjust: 100%;
+}
+
+#appShell {
+  position: fixed;
+  left: 0;
+  right: 0;
+  top: var(--vvt, 0px);
+  height: var(--vvh, 100dvh);
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: linear-gradient(135deg, #f3e5f5 0%, #f8fafc 50%, #fffde7 100%);
+  padding-left: var(--safe-left);
+  padding-right: var(--safe-right);
+}
+
+.boot-loader-bg {
+  background: linear-gradient(135deg, #f3e5f5 0%, #f8fafc 50%, #fffde7 100%);
+}
+
+.flex-preview-card-bg {
+  background: linear-gradient(135deg, #F3E5F5 0%, #FFFDE7 100%);
+}
+
+.solid-header-surface {
+  background-color: #FFFFFF !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border-bottom: 1px solid rgba(226, 232, 240, 0.95);
+  box-shadow: 0 2px 12px rgba(76, 29, 149, 0.04);
+}
+
+.safe-top-bar {
+  padding-top: var(--safe-top, 0px) !important;
+}
+
+.safe-bottom-bar {
+  padding-bottom: var(--safe-bottom, 0px) !important;
+}
+
+.safe-pb-composer {
+  padding-bottom: calc(0.5rem + var(--safe-bottom, 0px)) !important;
+  transition: padding-bottom 0.12s ease-out;
+}
+
+body.is-keyboard-open .safe-pb-composer {
+  padding-bottom: 0.4rem !important;
+}
+
+body.is-keyboard-open #mobileBottomNav {
+  display: none !important;
+}
+
+@media all and (display-mode: standalone),
+  all and (display-mode: fullscreen),
+  all and (display-mode: minimal-ui) {
+  .pwa-install-trigger {
+    display: none !important;
+  }
+}
+
+body.is-standalone-app .pwa-install-trigger {
+  display: none !important;
+}
+
+.glass-pane {
+  background: rgba(255, 255, 255, 0.96);
+  border: 1px solid rgba(255, 255, 255, 0.98);
+  box-shadow: 0 10px 30px rgba(76, 29, 149, 0.06);
+}
+
+@media (min-width: 768px) {
+  .glass-pane {
+    background: rgba(255, 255, 255, 0.94);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+  }
+}
+
+.chat-bg-pattern {
+  background-color: #F4F1FA;
+  background-image: radial-gradient(rgba(76, 29, 149, 0.065) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+.form-input {
+  background: #FFFFFF;
+  border: 1px solid #CBD5E1;
+  border-radius: 0.85rem;
+  padding: 0.6rem 0.85rem;
+  font-size: 13px;
+  font-weight: 600;
+  width: 100%;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.form-input:focus {
+  border-color: #4C1D95;
+  box-shadow: 0 0 0 3px rgba(76, 29, 149, 0.12);
+}
+
+@media (max-width: 767px) {
+  input.form-input,
+  textarea.form-input,
+  select.form-input,
+  #flexReplyText,
+  #searchThreadInput,
+  #inChatSearchInput {
+    font-size: 16px !important;
+    line-height: 1.35 !important;
+  }
+}
+
+.custom-scroll {
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+  touch-action: pan-y;
+}
+
+.custom-scroll::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+.custom-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.custom-scroll::-webkit-scrollbar-thumb {
+  background: #CBD5E1;
+  border-radius: 999px;
+}
+
+.custom-scroll::-webkit-scrollbar-thumb:hover {
+  background: #94A3B8;
+}
+
+.no-scrollbar {
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
+  touch-action: pan-x;
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@keyframes pulseSubtle {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.06); }
+}
+
+.badge-pulse {
+  animation: pulseSubtle 2s infinite ease-in-out;
+}
+
+mark.chat-highlight {
+  background-color: #FDE047;
+  color: #1E1B4B;
+  padding: 0 2px;
+  border-radius: 4px;
+  font-weight: 800;
+}
+
+/* ==========================================================================
+   MSTSC Editorial Minimal Glam Override — LINE OA Admin
+   ========================================================================== */
+#appShell,
+.boot-loader-bg {
+  background: #F5F5F7 !important;
+}
+
+.solid-header-surface {
+  background-color: rgba(255, 255, 255, 0.96) !important;
+  border-bottom: 1px solid rgba(228, 228, 231, 0.85) !important;
+  box-shadow: 0 1px 8px rgba(0, 0, 0, 0.02) !important;
+}
+
+.glass-pane {
+  background: #FFFFFF !important;
+  border: 1px solid rgba(228, 228, 231, 0.85) !important;
+  box-shadow: 0 2px 16px rgba(0, 0, 0, 0.03) !important;
+}
+
+.chat-bg-pattern {
+  background-color: #FAFAFA !important;
+  background-image: radial-gradient(rgba(24, 24, 27, 0.065) 1px, transparent 1px) !important;
+  background-size: 20px 20px !important;
+}
+
+.form-input {
+  background: #FAFAFA;
+  border-color: #E4E4E7;
+}
+
+.form-input:focus {
+  background: #FFFFFF;
+  border-color: #4C1D95;
+  box-shadow: 0 0 0 3px rgba(76, 29, 149, 0.08);
+}

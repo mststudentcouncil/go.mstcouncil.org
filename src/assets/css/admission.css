@@ -1,0 +1,343 @@
+/**
+ * @file admission.css
+ * @description Pure White Minimalist Styles สำหรับโมดูลรับสมัคร (Student Portal, Admin Dashboard, Interview Scoring)
+ */
+
+body {
+  background: #F5F5F7 !important;
+  background-color: #F5F5F7 !important;
+  background-image: none !important;
+  color: #111827 !important;
+  font-family: 'Anuphan', -apple-system, BlinkMacSystemFont, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+body.student-portal-bg {
+  background: #FFFFFF !important;
+  background-color: #FFFFFF !important;
+}
+
+/* Override การ์ดกระจกฝ้าเดิมให้เป็นพื้นขาวขอบคมมินิมอล */
+.glass-card {
+  background: #FFFFFF !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border: 1px solid #E5E7EB !important;
+  box-shadow: 0 1px 2px rgba(17, 24, 39, 0.03) !important;
+}
+
+/* กล่องหมายเลขใบสมัคร */
+.app-number-box {
+  background: #18181B;
+  color: #FFFFFF;
+  padding: 1.15rem 1.4rem;
+  border-radius: 20px;
+  position: relative;
+  overflow: hidden;
+  border: 1px solid #27272A;
+}
+
+.app-number-text {
+  font-size: clamp(1.35rem, 4.5vw, 1.85rem);
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  font-family: 'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace;
+  color: #FDE68A;
+  position: relative;
+  z-index: 1;
+}
+
+.step-content {
+  display: none;
+}
+
+#step1 {
+  display: block;
+}
+
+/* ช่องกรอกข้อมูลมาตรฐานมินิมอล (ใช้ใน Admission & Scoring) */
+.input-clean,
+select.input-clean {
+  background-color: #FFFFFF !important;
+  border: 1px solid #E4E4E7 !important;
+  color: #18181B !important;
+  -webkit-text-fill-color: #18181B !important;
+  width: 100%;
+  border-radius: 14px;
+  padding: 0.68rem 0.95rem;
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  font-size: 0.9rem;
+  font-weight: 500;
+  box-shadow: none;
+}
+
+.input-clean:focus {
+  border-color: #18181B !important;
+  box-shadow: 0 0 0 3px rgba(24, 24, 27, 0.07) !important;
+}
+
+.input-clean::placeholder,
+.input-clean[readonly]::placeholder,
+.input-clean:disabled::placeholder {
+  color: #A1A1AA !important;
+  -webkit-text-fill-color: #A1A1AA !important;
+  font-weight: 400 !important;
+  opacity: 1 !important;
+}
+
+.input-clean[readonly],
+.input-clean:disabled {
+  background-color: #FAFAFA !important;
+  border: 1px dashed #D4D4D8 !important;
+  color: #71717A !important;
+  -webkit-text-fill-color: #71717A !important;
+  cursor: not-allowed;
+}
+
+input[type="file"].file\:bg-mst-yellow::file-selector-button {
+  background-color: #18181B !important;
+  color: #FFFFFF !important;
+  transition: background-color 0.15s ease;
+}
+
+input[type="file"].file\:bg-mst-yellow:hover::file-selector-button {
+  background-color: #4C1D95 !important;
+}
+
+/* Vertical Stepper Timeline (หน้าตรวจสอบสถานะ 5 ขั้นตอน) */
+.timeline-item {
+  position: relative;
+  display: flex;
+  gap: 1rem;
+  padding-bottom: 1.6rem;
+}
+
+.timeline-item:last-child {
+  padding-bottom: 0;
+}
+
+.timeline-connector {
+  position: absolute;
+  left: 19px;
+  top: 40px;
+  bottom: 0;
+  width: 2px;
+  border-radius: 9999px;
+  z-index: 1;
+  transition: all 0.25s ease;
+}
+
+.timeline-item:last-child .timeline-connector {
+  display: none;
+}
+
+.timeline-node {
+  width: 40px;
+  height: 40px;
+  border-radius: 9999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  position: relative;
+  z-index: 2;
+  font-size: 0.95rem;
+  transition: all 0.25s ease;
+  background-color: #FFFFFF;
+}
+
+.node-approved {
+  background-color: #059669;
+  color: #FFFFFF;
+  border: 3px solid #D1FAE5;
+}
+
+.node-pending {
+  background-color: #EFF6FF;
+  color: #2563EB;
+  border: 2.5px solid #2563EB;
+  box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.1);
+}
+
+.node-returned {
+  background-color: #FFFBEB;
+  color: #D97706;
+  border: 2.5px solid #F59E0B;
+  box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.12);
+}
+
+.node-rejected {
+  background-color: #FEF2F2;
+  color: #DC2626;
+  border: 2.5px solid #EF4444;
+  box-shadow: 0 0 0 4px rgba(239, 68, 68, 0.1);
+}
+
+.node-upcoming {
+  background-color: #FAFAFA;
+  color: #A1A1AA;
+  border: 2px solid #E4E4E7;
+}
+
+@keyframes softPulse {
+  0%, 100% { box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.12); }
+  50% { box-shadow: 0 0 0 8px rgba(37, 99, 235, 0.2); }
+}
+
+.pulse-active {
+  animation: softPulse 2s infinite;
+}
+
+/* กล่องสถิติในหน้า Admin Admission */
+.status-changed {
+  background-color: #EFF6FF !important;
+  border: 1.5px solid #2563EB !important;
+}
+
+.stat-box {
+  padding: 1rem 0.9rem;
+  border-radius: 20px;
+  text-align: left;
+  border: 1px solid #E5E7EB;
+  background: #FFFFFF;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  transition: border-color 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.stat-box:hover {
+  transform: translateY(-2px);
+  border-color: #18181B;
+  box-shadow: 0 12px 24px -16px rgba(17, 24, 39, 0.16);
+}
+
+.stat-num {
+  font-size: 1.65rem;
+  font-weight: 800;
+  line-height: 1.15;
+  margin-top: 0.4rem;
+  letter-spacing: -0.02em;
+}
+
+.svg-icon-inline {
+  width: 1.25rem;
+  height: 1.25rem;
+  display: inline-block;
+  vertical-align: text-bottom;
+  margin-right: 0.25rem;
+}
+
+/* กล่องให้คะแนนสัมภาษณ์ในหน้า Scoring */
+.score-box {
+  background: #FFFFFF;
+  border: 1px solid #E4E4E7;
+  border-radius: 20px;
+  padding: 1.15rem;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100%;
+}
+
+.score-box:hover {
+  border-color: #18181B;
+  box-shadow: 0 10px 24px -16px rgba(17, 24, 39, 0.14);
+}
+
+/* MSTSC Theme Utilities (Strict CSP Safe) */
+.text-mst-purple { color: #4C1D95 !important; }
+.bg-mst-purple { background-color: #4C1D95 !important; }
+.border-mst-purple { border-color: #4C1D95 !important; }
+.hover\:border-mst-purple:hover { border-color: #4C1D95 !important; }
+.hover\:text-mst-purple:hover { color: #4C1D95 !important; }
+
+.text-mst-yellow { color: #FBBF24 !important; }
+.bg-mst-yellow { background-color: #FBBF24 !important; }
+.border-mst-yellow { border-color: #FBBF24 !important; }
+
+.text-mst-dark { color: #18181B !important; }
+.bg-mst-light { background-color: #FAFAFA !important; }
+
+.step-nav-btn.active,
+.step-nav-btn[aria-current="step"] {
+  background-color: #18181B !important;
+  color: #FFFFFF !important;
+  border-color: #18181B !important;
+}
+
+.step-nav-btn.active .step-num {
+  background-color: rgba(255, 255, 255, 0.16) !important;
+  color: #FDE68A !important;
+}
+
+/* =========================================================================
+   MSTSC Fluid Motion & Tactile Feedback
+   ========================================================================= */
+@keyframes mstViewSlideIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+main > section:not(.hidden),
+main:not(.hidden),
+.step-content[style*="block"],
+.tab-content:not(.hidden) {
+  animation: mstViewSlideIn 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+button,
+a,
+[role="button"] {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button:not(:disabled):active,
+.mst-card-hover:active,
+.candidate-card:active {
+  transform: scale(0.975);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  main > section:not(.hidden),
+  main:not(.hidden),
+  .step-content[style*="block"],
+  .tab-content:not(.hidden) {
+    animation: none;
+  }
+}
+
+/* Scanner Background Toast (สไตล์เดียวกับห้องพยาบาล ไม่บังหน้าต่างงาน) */
+#admScannerToastContainer {
+  position: fixed;
+  top: 76px;
+  right: 16px;
+  z-index: 135;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-width: 340px;
+  width: calc(100vw - 32px);
+  pointer-events: none;
+}
+
+.adm-scanner-toast {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  background: #FFFFFF;
+  border: 1px solid #E4E4E7;
+  border-radius: 18px;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.08);
+  animation: mstFadeSlideUp 0.22s cubic-bezier(0.22, 1, 0.36, 1) both;
+}

@@ -1,0 +1,76 @@
+/*
+  X-Content-Type-Options: nosniff
+  Cross-Origin-Opener-Policy: same-origin-allow-popups
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()
+  Strict-Transport-Security: max-age=63072000; includeSubDomains; preload
+  Content-Security-Policy: default-src 'self' https://mstcouncil.org https://*.mstcouncil.org https://mstsc.pages.dev; object-src 'none'; script-src 'self' https://cdn.tailwindcss.com https://cdn.jsdelivr.net https://cdnjs.cloudflare.com https://unpkg.com https://accounts.google.com https://apis.google.com https://www.gstatic.com https://static.line-scdn.net https://code.jquery.com https://earthchie.github.io https://cdn.onesignal.com https://api.onesignal.com https://cdn.quilljs.com https://bossanova.uk https://jsuites.net; worker-src 'self' blob: https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://accounts.google.com https://earthchie.github.io https://cdn.quilljs.com https://bossanova.uk https://jsuites.net; font-src 'self' data: https://cdnjs.cloudflare.com; img-src 'self' data: blob: https: https://api.qrserver.com; media-src 'self' data: blob: https:; connect-src 'self' https://cdnjs.cloudflare.com https://feeds.behold.so https://mstcouncil.org https://*.mstcouncil.org https://mstsc.pages.dev https://*.mst.ac.th https://ai-line-oa.studentcouncil-f38.workers.dev https://timetableupdate.studentcouncil-f38.workers.dev https://my-tcas.s3.ap-southeast-1.amazonaws.com https://accounts.google.com https://*.googleapis.com https://*.gstatic.com https://*.firebaseio.com https://*.firebaseapp.com https://*.firebasestorage.app wss://*.firebaseio.com https://docs.google.com https://*.googleusercontent.com https://api.line.me https://liffsdk.line-scdn.net https://earthchie.github.io https://onesignal.com https://*.onesignal.com https://ntfy.sh; frame-src 'self' blob: https://mstcouncil.org https://accounts.google.com https://*.firebaseapp.com https://liff.line.me https://drive.google.com https://docs.google.com https://www.youtube.com https://youtube.com https://open.spotify.com https://onesignal.com; frame-ancestors 'self' https://liff.line.me https://*.line.me; base-uri 'self'; form-action 'self'; upgrade-insecure-requests;
+
+/admission
+  Cache-Control: no-store, no-cache, must-revalidate
+  Permissions-Policy: camera=(self), microphone=(), geolocation=(), payment=()
+
+/admission/*
+  Cache-Control: no-store, no-cache, must-revalidate
+  Permissions-Policy: camera=(self), microphone=(), geolocation=(), payment=()
+
+/regis/*
+  Cache-Control: no-store, no-cache, must-revalidate
+
+/system/*
+  Cache-Control: no-store, no-cache, must-revalidate
+
+/line_liff/*
+  Cache-Control: no-store, no-cache, must-revalidate
+
+/e-voting/*
+  Cache-Control: no-store, no-cache, must-revalidate
+
+/vault/*
+  Cache-Control: no-store, no-cache, must-revalidate
+
+/line_oa/*
+  Cache-Control: no-store, no-cache, must-revalidate
+
+/fonts/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/shop
+  Cache-Control: no-store, no-cache, must-revalidate
+  Permissions-Policy: camera=(self), microphone=(), geolocation=(), payment=()
+
+/shop/*
+  Cache-Control: no-store, no-cache, must-revalidate
+  Permissions-Policy: camera=(self), microphone=(), geolocation=(), payment=()
+
+/activity
+  Cache-Control: no-store, no-cache, must-revalidate
+  Permissions-Policy: camera=(self), microphone=(), geolocation=(), payment=()
+
+/activity/*
+  Cache-Control: no-store, no-cache, must-revalidate
+  Permissions-Policy: camera=(self), microphone=(), geolocation=(), payment=()
+
+/map
+  Cache-Control: no-store, no-cache, must-revalidate
+
+/map/*
+  Cache-Control: no-store, no-cache, must-revalidate
+
+/logo.webp
+  Cache-Control: public, max-age=2592000
+
+/logo-bw.webp
+  Cache-Control: public, max-age=2592000
+
+/mascot/*
+  Cache-Control: public, max-age=2592000
+
+/avatars/*
+  Cache-Control: public, max-age=2592000
+
+/mstsc-loader.css
+  Cache-Control: public, max-age=604800
+
+/mstsc-loader.js
+  Cache-Control: public, max-age=604800

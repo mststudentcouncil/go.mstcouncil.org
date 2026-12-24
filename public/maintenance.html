@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#FFFFFF">
+  <title>ปิดปรับปรุงระบบชั่วคราว · MSTSC</title>
+  <link rel="icon" type="image/webp" href="/logo.webp">
+
+  <link rel="preload" href="/fonts/anuphan-var-thai.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/mascot/connect-sorry.webp" as="image">
+  <link rel="stylesheet" href="/fonts/fonts.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="/tailwind-config.js"></script>
+
+  <style>
+    body {
+      font-family: 'Anuphan', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #FFFFFF;
+      color: #09090B;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .ambient-grid {
+      background-image: radial-gradient(rgba(76, 29, 149, 0.055) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+    .glass-shell {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid #E4E4E7;
+    }
+    .float-soft {
+      animation: floatSoft 4.4s ease-in-out infinite;
+    }
+    @keyframes floatSoft {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+    .progress-shimmer {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(90deg, #4C1D95 0%, #7C3AED 65%, #FBBF24 100%);
+    }
+    .progress-shimmer::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.38), transparent);
+      transform: translateX(-100%);
+      animation: shimmerMove 2.2s ease-in-out infinite;
+    }
+    @keyframes shimmerMove {
+      100% { transform: translateX(100%); }
+    }
+  </style>
+</head>
+<!-- ตั้งกำหนดการปิดปรับปรุงตรงแท็ก body ด้านล่างจุดเดียว (รองรับ Strict CSP 100%) -->
+<body
+  data-page-mode="maintenance"
+  data-start="2026-12-22T22:00:00+07:00"
+  data-end="2026-12-23T05:00:00+07:00"
+  data-duration-th="7 ชั่วโมง"
+  data-duration-en="7 Hours"
+  data-return-url="https://mstcouncil.org/"
+  class="min-h-screen antialiased relative overflow-x-hidden flex flex-col justify-between selection:bg-[#4C1D95] selection:text-white">
+
+  <!-- Soft Ambient Backdrop -->
+  <div class="pointer-events-none fixed inset-0 ambient-grid opacity-70 z-0" aria-hidden="true"></div>
+  <div class="pointer-events-none fixed -top-28 left-1/2 -translate-x-1/2 w-[560px] h-[320px] rounded-full bg-purple-200/35 blur-3xl z-0" aria-hidden="true"></div>
+  <div class="pointer-events-none fixed bottom-10 -left-24 w-[280px] h-[280px] rounded-full bg-amber-200/25 blur-3xl z-0" aria-hidden="true"></div>
+
+  <!-- Unified Single-Line Header -->
+  <header class="sticky top-0 z-30 bg-white/90 backdrop-blur-xl border-b border-zinc-100">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <img src="/logo.webp" alt="MSTSC" class="w-8 h-8 object-contain shrink-0">
+        <div class="flex items-center gap-2 min-w-0">
+          <span class="text-sm font-extrabold text-zinc-950 shrink-0">MSTSC</span>
+          <span class="text-zinc-300 shrink-0">/</span>
+          <span class="text-sm sm:text-base font-extrabold text-zinc-950 truncate">System Status</span>
+        </div>
+      </div>
+
+      <!-- TH / EN Toggle Pill -->
+      <button id="btnLangSwitch" type="button" aria-label="Switch Language"
+        class="relative flex h-8 items-center rounded-full p-0.5 bg-zinc-950 shadow-inner cursor-pointer shrink-0" style="width: 72px;">
+        <div id="langThumb" class="absolute inset-y-0.5 left-0.5 rounded-full bg-white shadow-xs transition-transform duration-300 ease-out" style="width: 33px; transform: translateX(0px);"></div>
+        <span id="lblTh" class="relative z-10 w-[33px] text-center text-[10px] font-bold text-zinc-950 transition-colors">TH</span>
+        <span id="lblEn" class="relative z-10 w-[33px] text-center text-[10px] font-bold text-white/90 transition-colors">EN</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="relative z-10 w-full max-w-3xl mx-auto px-4 sm:px-6 py-6 sm:py-10 flex-1 flex items-center">
+    <div class="glass-shell w-full rounded-[32px] p-5 sm:p-8 space-y-6 shadow-[0_12px_40px_rgba(30,27,75,0.05)]">
+
+      <!-- 1. Hero Row: Mascot + Headline -->
+      <div class="flex flex-col sm:flex-row items-center sm:items-start gap-5 text-center sm:text-left">
+        <div class="relative shrink-0">
+          <div class="w-28 h-28 sm:w-32 sm:h-32 rounded-[28px] bg-gradient-to-b from-purple-50 to-amber-50/70 border border-purple-100/90 flex items-center justify-center p-1.5">
+            <img src="/mascot/connect-sorry.webp" alt="น้องคอนเนคขออภัยในความไม่สะดวก"
+              class="w-full h-full object-contain float-soft drop-shadow-sm">
+          </div>
+          <span class="absolute -bottom-2 left-1/2 -translate-x-1/2 px-2.5 py-0.5 rounded-full bg-zinc-950 text-amber-300 text-[9.5px] font-extrabold tracking-wider whitespace-nowrap shadow-sm">
+            MSTSC TECH
+          </span>
+        </div>
+
+        <div class="space-y-2.5 flex-1 min-w-0">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-amber-50 border border-amber-200/90 text-amber-800 text-[11px] font-extrabold">
+            <span class="w-2 h-2 rounded-full bg-amber-500 animate-ping"></span>
+            <span id="txtStatusPill">ปิดปรับปรุงระบบชั่วคราว</span>
+          </div>
+
+          <h1 class="text-2xl sm:text-[32px] font-extrabold tracking-tight leading-[1.2] text-zinc-950">
+            <span id="txtHeadingLine1">เรากำลังอัปเกรดระบบ</span><br>
+            <span id="txtHeadingLine2" class="text-[#4C1D95]">ให้ดียิ่งขึ้นกว่าเดิม</span>
+          </h1>
+
+          <p id="txtDescription" class="text-xs sm:text-sm text-zinc-600 font-medium leading-relaxed">
+            คณะกรรมการสภานักเรียนโรงเรียนเมืองสุราษฎร์ธานี ขอแจ้งปิดปรับปรุงระบบสารสนเทศเพื่อยกระดับความเร็วและความปลอดภัย ซึ่งในระหว่างนี้จะ <b class="text-zinc-950">ไม่สามารถเข้าใช้งานบริการออนไลน์ได้ชั่วคราว</b>
+          </p>
+        </div>
+      </div>
+
+      <!-- 2. Live Upgrade Progress + Countdown -->
+      <div class="rounded-[24px] bg-zinc-50/90 border border-zinc-200/80 p-4 sm:p-5 space-y-4">
+        <div class="space-y-2">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="inline-flex items-center gap-1.5 text-xs font-extrabold text-zinc-800">
+              <i class="fa-solid fa-wand-magic-sparkles text-[#4C1D95] text-[11px]"></i>
+              <span id="lblProgressTitle">ความคืบหน้าการอัปเกรดระบบ</span>
+            </span>
+            <div class="flex items-center gap-2">
+              <span id="valProgressPct" class="font-mono text-xs font-extrabold text-[#4C1D95]">0%</span>
+              <span id="liveCountdownBadge" class="px-3 py-1 rounded-full bg-purple-100/90 text-[#4C1D95] font-mono text-[11px] font-black">--:--:--</span>
+            </div>
+          </div>
+          <div class="w-full h-2.5 rounded-full bg-zinc-200/80 overflow-hidden">
+            <div id="upgradeProgressBar" class="h-full rounded-full progress-shimmer transition-all duration-700" style="width: 12%;"></div>
+          </div>
+        </div>
+
+        <!-- Schedule Bento Row -->
+        <div class="grid grid-cols-1 sm:grid-cols-11 gap-2.5 items-center pt-1">
+          <div class="sm:col-span-5 bg-white rounded-2xl p-3.5 border border-zinc-200/80 flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-purple-50 text-[#4C1D95] border border-purple-100 flex items-center justify-center text-sm shrink-0">
+              <i class="fa-regular fa-calendar-xmark"></i>
+            </div>
+            <div class="min-w-0">
+              <p id="lblStart" class="text-[10.5px] font-bold text-zinc-400">เริ่มปิดปรับปรุง</p>
+              <p id="valStartTime" class="text-lg font-extrabold text-zinc-950 leading-tight mt-0.5">--:-- น.</p>
+              <p id="valStartDate" class="text-[11px] text-zinc-500 truncate mt-0.5">-</p>
+            </div>
+          </div>
+
+          <div class="sm:col-span-1 flex justify-center">
+            <div class="w-7 h-7 rounded-full bg-[#4C1D95] text-amber-300 flex items-center justify-center text-[11px]">
+              <i class="fa-solid fa-arrow-down sm:hidden"></i>
+              <i class="fa-solid fa-arrow-right hidden sm:inline"></i>
+            </div>
+          </div>
+
+          <div class="sm:col-span-5 bg-white rounded-2xl p-3.5 border border-emerald-200/80 flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 border border-emerald-100 flex items-center justify-center text-sm shrink-0">
+              <i class="fa-regular fa-circle-check"></i>
+            </div>
+            <div class="min-w-0">
+              <p id="lblEnd" class="text-[10.5px] font-bold text-zinc-400">เปิดให้บริการอีกครั้ง</p>
+              <p id="valEndTime" class="text-lg font-extrabold text-emerald-700 leading-tight mt-0.5">--:-- น.</p>
+              <p id="valEndDate" class="text-[11px] text-zinc-500 truncate mt-0.5">-</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="pt-2 border-t border-zinc-200/70 flex flex-wrap items-center justify-between gap-2 text-xs text-zinc-600">
+          <div class="flex items-center gap-1.5 font-semibold">
+            <i class="fa-regular fa-clock text-[#4C1D95]"></i>
+            <span id="lblDuration">ระยะเวลาโดยประมาณ</span>
+            <b id="valDuration" class="text-zinc-950">-</b>
+          </div>
+          <span id="txtTimezoneNote" class="text-[11px] font-medium text-zinc-400">เวลาประเทศไทย (GMT+7)</span>
+        </div>
+      </div>
+
+      <!-- 3. MSTSC Service Status Checklist -->
+      <div class="space-y-2.5">
+        <p id="lblServicesTitle" class="text-[11px] font-extrabold text-zinc-400 uppercase tracking-[0.14em] px-1">
+          สถานะบริการในเครือ MSTSC
+        </p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+          <div class="flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-2xl bg-white border border-zinc-200/80">
+            <span class="font-bold text-zinc-800 flex items-center gap-2 truncate">
+              <i class="fa-solid fa-globe text-zinc-400 w-4 text-center"></i>
+              <span class="truncate">MSTSC Portal &amp; Web</span>
+            </span>
+            <span data-status-upgrading class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-700 border border-amber-200/80 text-[10.5px] font-bold shrink-0">
+              <span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>
+              <span>กำลังอัปเกรด</span>
+            </span>
+          </div>
+
+          <div class="flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-2xl bg-white border border-zinc-200/80">
+            <span class="font-bold text-zinc-800 flex items-center gap-2 truncate">
+              <i class="fa-solid fa-id-card text-zinc-400 w-4 text-center"></i>
+              <span class="truncate">MSTSC Connect (LIFF)</span>
+            </span>
+            <span data-status-upgrading class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-700 border border-amber-200/80 text-[10.5px] font-bold shrink-0">
+              <span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>
+              <span>กำลังอัปเกรด</span>
+            </span>
+          </div>
+
+          <div class="flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-2xl bg-white border border-zinc-200/80">
+            <span class="font-bold text-zinc-800 flex items-center gap-2 truncate">
+              <i class="fa-solid fa-bag-shopping text-zinc-400 w-4 text-center"></i>
+              <span class="truncate">Shop &amp; Activity Hub</span>
+            </span>
+            <span data-status-upgrading class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-700 border border-amber-200/80 text-[10.5px] font-bold shrink-0">
+              <span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>
+              <span>กำลังอัปเกรด</span>
+            </span>
+          </div>
+
+          <div class="flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-2xl bg-emerald-50/40 border border-emerald-200/80">
+            <span class="font-bold text-zinc-800 flex items-center gap-2 truncate">
+              <i class="fa-brands fa-line text-[#06C755] w-4 text-center"></i>
+              <span class="truncate">LINE OA น้องคอนเนค</span>
+            </span>
+            <span id="badgeLineOnline" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-[10.5px] font-bold shrink-0">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+              <span>ติดต่อได้ปกติ</span>
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4. Action & Contact Section -->
+      <div class="pt-4 border-t border-zinc-200/80 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <p id="txtApologyTitle" class="text-sm font-extrabold text-zinc-950">ขออภัยในความไม่สะดวกที่เกิดขึ้น</p>
+            <p id="txtApologySub" class="text-xs font-medium text-zinc-500 mt-0.5">คณะกรรมการสภานักเรียนโรงเรียนเมืองสุราษฎร์ธานี</p>
+          </div>
+          <button id="btnRetryNow" type="button"
+            class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-zinc-950 hover:bg-[#4C1D95] text-white text-xs font-semibold transition active:scale-[0.98] cursor-pointer shrink-0">
+            <i class="fa-solid fa-rotate-right text-amber-300"></i>
+            <span id="txtRetryBtn">ตรวจสอบสถานะอีกครั้ง</span>
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <a href="https://lin.ee/XqGRR9C" target="_blank" rel="noopener noreferrer"
+            class="flex items-center gap-3 p-3.5 rounded-2xl bg-zinc-50 hover:bg-emerald-50/70 border border-zinc-200/80 hover:border-emerald-200 transition group">
+            <div class="w-10 h-10 rounded-xl bg-[#06C755] text-white flex items-center justify-center text-base shrink-0">
+              <i class="fa-brands fa-line"></i>
+            </div>
+            <div class="min-w-0">
+              <p id="lblLineContact" class="text-[10.5px] font-bold text-zinc-400">ติดต่อผ่าน LINE Official</p>
+              <p class="text-xs sm:text-sm font-extrabold text-zinc-950 group-hover:text-[#06C755] transition truncate">MSTSC (พิมพ์ "คุยกับสภา")</p>
+            </div>
+          </a>
+
+          <a href="mailto:studentcouncil@mst.ac.th"
+            class="flex items-center gap-3 p-3.5 rounded-2xl bg-zinc-50 hover:bg-purple-50/70 border border-zinc-200/80 hover:border-purple-200 transition group">
+            <div class="w-10 h-10 rounded-xl bg-[#1E1B4B] text-amber-300 flex items-center justify-center text-sm shrink-0">
+              <i class="fa-solid fa-envelope"></i>
+            </div>
+            <div class="min-w-0">
+              <p id="lblEmailContact" class="text-[10.5px] font-bold text-zinc-400">อีเมลติดต่อสภานักเรียน</p>
+              <p class="text-xs sm:text-sm font-extrabold text-zinc-950 group-hover:text-[#4C1D95] transition truncate">studentcouncil@mst.ac.th</p>
+            </div>
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <footer class="relative z-10 text-center py-5 px-4 text-[11px] font-semibold text-zinc-400">
+    &copy; 2026 MST Student Council. All rights reserved.
+  </footer>
+
+  <script src="/error-pages.js" defer></script>
+</body>
+</html>
